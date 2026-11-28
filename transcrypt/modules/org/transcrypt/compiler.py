@@ -3436,11 +3436,10 @@ return list (selfFields).''' + comparatorName + '''(list (otherFields));
             self.emit ('catch ({}) {{\n', self.nextTemp ('except'))
             self.indent ()
             except_tmp = self.getTemp("except")
+            # A plain Error gives its message, the others keep their type in their text, eg TypeError: ...
             self.emit(
-                "if (Error.isError({})) {{ {} = Exception(({}).toString(), __kwargtrans__({{error: {}}})); }}\n",
-                except_tmp,
-                except_tmp,
-                except_tmp,
+                "if (Error.isError({0})) {{ {0} = Exception(({0}).name === \"Error\" ? ({0}).message : ({0}).toString(), "
+                "__kwargtrans__({{error: {0}}})); }}\n",
                 except_tmp,
             )
 
